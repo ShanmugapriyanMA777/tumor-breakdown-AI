@@ -1,0 +1,1255 @@
+{
+  "generated_at_utc": "2026-12-22T16:14:32.969007+00:00",
+  "hardware": "cpu",
+  "dataset": "PatchCamelyon (PCam, official splits verified against Zenodo 2546921)",
+  "experiment_1_baseline_vs_transfer": {
+    "objective": "Quantify performance gain of ImageNet transfer learning over a custom 4-block CNN trained from scratch.",
+    "baseline_model": "Baseline CNN",
+    "baseline_test_roc_auc": 0.871,
+    "best_transfer_model": "ConvNeXt-Tiny",
+    "best_transfer_test_roc_auc": 0.9009,
+    "auc_gain": 0.0299
+  },
+  "experiment_2_architecture_comparison": {
+    "objective": "Benchmark ResNet50, EfficientNet-B0/B3, DenseNet121, ConvNeXt-Tiny, and ViT under identical evaluation protocol.",
+    "rows": [
+      {
+        "tag": "convnext_tiny",
+        "model_name": "ConvNeXt-Tiny",
+        "input_size": 96,
+        "train_samples": 1200,
+        "params_millions": 27.92,
+        "accuracy": 0.801,
+        "precision": 0.7702,
+        "recall": 0.858,
+        "specificity": 0.744,
+        "f1": 0.8117,
+        "roc_auc": 0.9009,
+        "pr_auc": 0.905,
+        "mcc": 0.606,
+        "balanced_accuracy": 0.801,
+        "brier_score": 0.1321,
+        "ece": 0.0527,
+        "latency_ms": 34.59
+      },
+      {
+        "tag": "densenet121",
+        "model_name": "DenseNet121",
+        "input_size": 96,
+        "train_samples": 1600,
+        "params_millions": 7.09,
+        "accuracy": 0.8,
+        "precision": 0.8205,
+        "recall": 0.768,
+        "specificity": 0.832,
+        "f1": 0.7934,
+        "roc_auc": 0.886,
+        "pr_auc": 0.8899,
+        "mcc": 0.6012,
+        "balanced_accuracy": 0.8,
+        "brier_score": 0.1376,
+        "ece": 0.039,
+        "latency_ms": 57.9
+      },
+      {
+        "tag": "efficientnet_b0",
+        "model_name": "EfficientNet-B0",
+        "input_size": 96,
+        "train_samples": 1600,
+        "params_millions": 4.17,
+        "accuracy": 0.771,
+        "precision": 0.8297,
+        "recall": 0.682,
+        "specificity": 0.86,
+        "f1": 0.7486,
+        "roc_auc": 0.8757,
+        "pr_auc": 0.868,
+        "mcc": 0.5508,
+        "balanced_accuracy": 0.771,
+        "brier_score": 0.1494,
+        "ece": 0.0667,
+        "latency_ms": 8.56
+      },
+      {
+        "tag": "baseline_cnn",
+        "model_name": "Baseline CNN",
+        "input_size": 96,
+        "train_samples": 1600,
+        "params_millions": 0.6,
+        "accuracy": 0.751,
+        "precision": 0.8638,
+        "recall": 0.596,
+        "specificity": 0.906,
+        "f1": 0.7053,
+        "roc_auc": 0.871,
+        "pr_auc": 0.8661,
+        "mcc": 0.528,
+        "balanced_accuracy": 0.751,
+        "brier_score": 0.1686,
+        "ece": 0.1327,
+        "latency_ms": 17.72
+      },
+      {
+        "tag": "resnet50",
+        "model_name": "ResNet50",
+        "input_size": 96,
+        "train_samples": 1600,
+        "params_millions": 23.77,
+        "accuracy": 0.772,
+        "precision": 0.8105,
+        "recall": 0.71,
+        "specificity": 0.834,
+        "f1": 0.7569,
+        "roc_auc": 0.8645,
+        "pr_auc": 0.8473,
+        "mcc": 0.5482,
+        "balanced_accuracy": 0.772,
+        "brier_score": 0.1547,
+        "ece": 0.0671,
+        "latency_ms": 25.66
+      },
+      {
+        "tag": "vit_tiny",
+        "model_name": "Vision Transformer (ViT)",
+        "input_size": 224,
+        "train_samples": 600,
+        "params_millions": 5.55,
+        "accuracy": 0.771,
+        "precision": 0.739,
+        "recall": 0.838,
+        "specificity": 0.704,
+        "f1": 0.7854,
+        "roc_auc": 0.8629,
+        "pr_auc": 0.8496,
+        "mcc": 0.5469,
+        "balanced_accuracy": 0.771,
+        "brier_score": 0.1546,
+        "ece": 0.0577,
+        "latency_ms": 64.94
+      },
+      {
+        "tag": "efficientnet_b3",
+        "model_name": "EfficientNet-B3",
+        "input_size": 96,
+        "train_samples": 1400,
+        "params_millions": 10.95,
+        "accuracy": 0.735,
+        "precision": 0.7701,
+        "recall": 0.67,
+        "specificity": 0.8,
+        "f1": 0.7166,
+        "roc_auc": 0.8289,
+        "pr_auc": 0.83,
+        "mcc": 0.474,
+        "balanced_accuracy": 0.735,
+        "brier_score": 0.1727,
+        "ece": 0.0626,
+        "latency_ms": 34.28
+      }
+    ]
+  },
+  "experiment_3_ensemble": {
+    "objective": "Compare validation-weighted ensemble and uniform soft voting against strongest individual models.",
+    "best_single_name": "ConvNeXt-Tiny",
+    "best_single_roc_auc": 0.9009,
+    "soft_voting_roc_auc": 0.919,
+    "weighted_ensemble_roc_auc": 0.9193,
+    "weighted_ensemble_accuracy": 0.841,
+    "weighted_ensemble_f1": 0.8452,
+    "weighted_ensemble_brier": 0.1207,
+    "members": [
+      {
+        "id": "convnext_tiny",
+        "model_name": "ConvNeXt-Tiny",
+        "arch_id": "convnext_tiny",
+        "weight": 0.528,
+        "val_roc_auc": 0.8975,
+        "test_roc_auc": 0.9009
+      },
+      {
+        "id": "densenet121",
+        "model_name": "DenseNet121",
+        "arch_id": "densenet121",
+        "weight": 0.2953,
+        "val_roc_auc": 0.8774,
+        "test_roc_auc": 0.886
+      },
+      {
+        "id": "efficientnet_b0",
+        "model_name": "EfficientNet-B0",
+        "arch_id": "efficientnet_b0",
+        "weight": 0.1767,
+        "val_roc_auc": 0.8756,
+        "test_roc_auc": 0.8757
+      }
+    ]
+  },
+  "experiment_4_augmentation_and_hpo": {
+    "objective": "Evaluate impact of domain augmentations, MixUp/CutMix, Focal Loss, and learning rate tuning.",
+    "backbone": "efficientnet_b0",
+    "train_samples": 1400,
+    "runs": [
+      {
+        "tag": "ablation_no_aug",
+        "setting": "no_aug_bce",
+        "aug_profile": "none",
+        "mixup_cutmix": false,
+        "loss": "bce",
+        "lr_head": 0.001,
+        "val_roc_auc": 0.8672,
+        "test_accuracy": 0.743,
+        "test_f1": 0.7197,
+        "test_roc_auc": 0.8435,
+        "test_brier": 0.1659
+      },
+      {
+        "tag": "ablation_std_aug",
+        "setting": "standard_aug_bce",
+        "aug_profile": "standard",
+        "mixup_cutmix": false,
+        "loss": "bce",
+        "lr_head": 0.0012,
+        "val_roc_auc": 0.8794,
+        "test_accuracy": 0.769,
+        "test_f1": 0.7425,
+        "test_roc_auc": 0.8706,
+        "test_brier": 0.1552
+      },
+      {
+        "tag": "ablation_mixup_cutmix",
+        "setting": "mixup_cutmix_bce",
+        "aug_profile": "standard",
+        "mixup_cutmix": true,
+        "loss": "bce",
+        "lr_head": 0.0012,
+        "val_roc_auc": 0.8621,
+        "test_accuracy": 0.777,
+        "test_f1": 0.7558,
+        "test_roc_auc": 0.8639,
+        "test_brier": 0.1563
+      },
+      {
+        "tag": "ablation_focal_loss",
+        "setting": "standard_aug_focal",
+        "aug_profile": "standard",
+        "mixup_cutmix": false,
+        "loss": "focal",
+        "lr_head": 0.001,
+        "val_roc_auc": 0.8641,
+        "test_accuracy": 0.756,
+        "test_f1": 0.7169,
+        "test_roc_auc": 0.8592,
+        "test_brier": 0.1655
+      },
+      {
+        "tag": "ablation_hpo_low_lr",
+        "setting": "standard_aug_bce_lr5e4",
+        "aug_profile": "standard",
+        "mixup_cutmix": false,
+        "loss": "bce",
+        "lr_head": 0.0005,
+        "val_roc_auc": 0.878,
+        "test_accuracy": 0.795,
+        "test_f1": 0.776,
+        "test_roc_auc": 0.8808,
+        "test_brier": 0.1461
+      }
+    ]
+  },
+  "experiment_5_xai_gradcam_vs_gradcam_plus": {
+    "model_evaluated": "ConvNeXt-Tiny",
+    "n_tumor_patches": 20,
+    "mean_pearson_r": 0.7899,
+    "std_pearson_r": 0.3087,
+    "mean_top25_iou": 0.6496,
+    "gradcam_center_energy_mean": 0.0991,
+    "gradcam_plus_center_energy_mean": 0.1348,
+    "gradcam_high_salience_area_mean": 0.1425,
+    "gradcam_plus_high_salience_area_mean": 0.1509,
+    "note": "Attribution maps are model-attribution visualizations, not biological tumour boundaries."
+  },
+  "experiment_6_image_degradation": {
+    "model_evaluated": "ConvNeXt-Tiny",
+    "n_samples": 250,
+    "results": [
+      {
+        "mode": "clean",
+        "severity": 0.0,
+        "accuracy": 0.816,
+        "roc_auc": 0.9001,
+        "f1": 0.8189,
+        "brier_score": 0.1309
+      },
+      {
+        "mode": "gaussian_blur",
+        "severity": 0.35,
+        "accuracy": 0.688,
+        "roc_auc": 0.8492,
+        "f1": 0.5618,
+        "brier_score": 0.1905,
+        "auc_drop": 0.0509
+      },
+      {
+        "mode": "gaussian_blur",
+        "severity": 0.7,
+        "accuracy": 0.672,
+        "roc_auc": 0.7888,
+        "f1": 0.5233,
+        "brier_score": 0.2103,
+        "auc_drop": 0.1113
+      },
+      {
+        "mode": "brightness_shift",
+        "severity": 0.35,
+        "accuracy": 0.796,
+        "roc_auc": 0.8961,
+        "f1": 0.7968,
+        "brier_score": 0.1313,
+        "auc_drop": 0.004
+      },
+      {
+        "mode": "brightness_shift",
+        "severity": 0.7,
+        "accuracy": 0.776,
+        "roc_auc": 0.8822,
+        "f1": 0.7544,
+        "brier_score": 0.1416,
+        "auc_drop": 0.0179
+      },
+      {
+        "mode": "low_contrast",
+        "severity": 0.35,
+        "accuracy": 0.824,
+        "roc_auc": 0.891,
+        "f1": 0.8211,
+        "brier_score": 0.1348,
+        "auc_drop": 0.0091
+      },
+      {
+        "mode": "low_contrast",
+        "severity": 0.7,
+        "accuracy": 0.788,
+        "roc_auc": 0.8883,
+        "f1": 0.7782,
+        "brier_score": 0.1351,
+        "auc_drop": 0.0118
+      },
+      {
+        "mode": "gaussian_noise",
+        "severity": 0.35,
+        "accuracy": 0.804,
+        "roc_auc": 0.8835,
+        "f1": 0.7967,
+        "brier_score": 0.1394,
+        "auc_drop": 0.0166
+      },
+      {
+        "mode": "gaussian_noise",
+        "severity": 0.7,
+        "accuracy": 0.796,
+        "roc_auc": 0.8833,
+        "f1": 0.765,
+        "brier_score": 0.147,
+        "auc_drop": 0.0168
+      },
+      {
+        "mode": "jpeg_compression",
+        "severity": 0.35,
+        "accuracy": 0.808,
+        "roc_auc": 0.8969,
+        "f1": 0.808,
+        "brier_score": 0.1313,
+        "auc_drop": 0.0032
+      },
+      {
+        "mode": "jpeg_compression",
+        "severity": 0.7,
+        "accuracy": 0.776,
+        "roc_auc": 0.8753,
+        "f1": 0.7647,
+        "brier_score": 0.1447,
+        "auc_drop": 0.0248
+      }
+    ]
+  },
+  "experiment_7_calibration_and_uncertainty": {
+    "model_evaluated": "ConvNeXt-Tiny",
+    "n_samples": 160,
+    "temperature_T": 0.989,
+    "uncertainty_error_detection_auroc": 0.7632,
+    "mean_uncertainty_correct": 0.4614,
+    "mean_uncertainty_error": 0.6559,
+    "flagged_for_review_count": 105,
+    "flagged_for_review_rate": 0.6562,
+    "accuracy_all": 0.8187,
+    "accuracy_confident_subset": 0.9455,
+    "accuracy_flagged_subset": 0.7524,
+    "uncalibrated_brier": 0.1321,
+    "note": "Selective triage abstaining on high-uncertainty samples demonstrates risk-coverage tradeoff.",
+    "calibration_comparison": [
+      {
+        "model_name": "Baseline CNN",
+        "temperature": 1.1094,
+        "uncalibrated_brier": 0.1697,
+        "calibrated_brier": 0.1686,
+        "uncalibrated_ece": 0.1379,
+        "calibrated_ece": 0.1327
+      },
+      {
+        "model_name": "EfficientNet-B0",
+        "temperature": 0.9319,
+        "uncalibrated_brier": 0.1496,
+        "calibrated_brier": 0.1494,
+        "uncalibrated_ece": 0.0663,
+        "calibrated_ece": 0.0667
+      },
+      {
+        "model_name": "ResNet50",
+        "temperature": 0.9091,
+        "uncalibrated_brier": 0.1552,
+        "calibrated_brier": 0.1547,
+        "uncalibrated_ece": 0.0627,
+        "calibrated_ece": 0.0671
+      },
+      {
+        "model_name": "DenseNet121",
+        "temperature": 1.0244,
+        "uncalibrated_brier": 0.1374,
+        "calibrated_brier": 0.1376,
+        "uncalibrated_ece": 0.0391,
+        "calibrated_ece": 0.039
+      },
+      {
+        "model_name": "EfficientNet-B3",
+        "temperature": 0.7386,
+        "uncalibrated_brier": 0.1722,
+        "calibrated_brier": 0.1727,
+        "uncalibrated_ece": 0.0559,
+        "calibrated_ece": 0.0626
+      },
+      {
+        "model_name": "ConvNeXt-Tiny",
+        "temperature": 0.989,
+        "uncalibrated_brier": 0.1321,
+        "calibrated_brier": 0.1321,
+        "uncalibrated_ece": 0.0544,
+        "calibrated_ece": 0.0527
+      },
+      {
+        "model_name": "Vision Transformer (ViT)",
+        "temperature": 0.8552,
+        "uncalibrated_brier": 0.1572,
+        "calibrated_brier": 0.1546,
+        "uncalibrated_ece": 0.0733,
+        "calibrated_ece": 0.0577
+      }
+    ]
+  },
+  "experiment_8_external_pathmnist": {
+    "status": "completed",
+    "model_evaluated": "ConvNeXt-Tiny",
+    "dataset_info": {
+      "dataset": "PathMNIST (MedMNIST v2 / NCT-CRC-HE-100K, test split)",
+      "domain_shift": "Colorectal adenocarcinoma (224x224 downsampled to 96x96) vs PCam lymph node breast metastasis (native 96x96)",
+      "positive_mapping": "Class 8: colorectal adenocarcinoma epithelium (TUM)",
+      "negative_mapping": "Classes 3 (lymphocytes, LYM) and 6 (normal colon mucosa, NORM)",
+      "total_samples": 300,
+      "positive_count": 150,
+      "negative_count": 150
+    },
+    "metrics": {
+      "n_samples": 300,
+      "threshold": 0.5,
+      "accuracy": 0.6967,
+      "balanced_accuracy": 0.6967,
+      "precision": 0.6468,
+      "recall": 0.8667,
+      "sensitivity": 0.8667,
+      "specificity": 0.5267,
+      "f1": 0.7407,
+      "roc_auc": 0.6216,
+      "pr_auc": 0.5174,
+      "mcc": 0.4183,
+      "brier_score": 0.251,
+      "log_loss": 0.8229,
+      "ece": 0.2257,
+      "confusion_matrix": {
+        "tn": 79,
+        "fp": 71,
+        "fn": 20,
+        "tp": 130
+      },
+      "false_positive_rate": 0.4733,
+      "false_negative_rate": 0.1333,
+      "roc_curve": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0267,
+          "y": 0.0
+        },
+        {
+          "x": 0.0533,
+          "y": 0.0067
+        },
+        {
+          "x": 0.08,
+          "y": 0.0133
+        },
+        {
+          "x": 0.1,
+          "y": 0.02
+        },
+        {
+          "x": 0.1267,
+          "y": 0.0267
+        },
+        {
+          "x": 0.1533,
+          "y": 0.0333
+        },
+        {
+          "x": 0.1667,
+          "y": 0.0467
+        },
+        {
+          "x": 0.1867,
+          "y": 0.06
+        },
+        {
+          "x": 0.2,
+          "y": 0.08
+        },
+        {
+          "x": 0.2,
+          "y": 0.1067
+        },
+        {
+          "x": 0.22,
+          "y": 0.12
+        },
+        {
+          "x": 0.24,
+          "y": 0.1333
+        },
+        {
+          "x": 0.2533,
+          "y": 0.1467
+        },
+        {
+          "x": 0.2733,
+          "y": 0.16
+        },
+        {
+          "x": 0.2933,
+          "y": 0.1733
+        },
+        {
+          "x": 0.2933,
+          "y": 0.2067
+        },
+        {
+          "x": 0.3067,
+          "y": 0.22
+        },
+        {
+          "x": 0.3133,
+          "y": 0.2467
+        },
+        {
+          "x": 0.3267,
+          "y": 0.2667
+        },
+        {
+          "x": 0.3267,
+          "y": 0.2933
+        },
+        {
+          "x": 0.3333,
+          "y": 0.32
+        },
+        {
+          "x": 0.3467,
+          "y": 0.34
+        },
+        {
+          "x": 0.3533,
+          "y": 0.36
+        },
+        {
+          "x": 0.3667,
+          "y": 0.38
+        },
+        {
+          "x": 0.3733,
+          "y": 0.4067
+        },
+        {
+          "x": 0.38,
+          "y": 0.4267
+        },
+        {
+          "x": 0.3867,
+          "y": 0.4533
+        },
+        {
+          "x": 0.4,
+          "y": 0.4733
+        },
+        {
+          "x": 0.4067,
+          "y": 0.4933
+        },
+        {
+          "x": 0.4133,
+          "y": 0.52
+        },
+        {
+          "x": 0.4133,
+          "y": 0.5533
+        },
+        {
+          "x": 0.42,
+          "y": 0.58
+        },
+        {
+          "x": 0.42,
+          "y": 0.6067
+        },
+        {
+          "x": 0.42,
+          "y": 0.64
+        },
+        {
+          "x": 0.4267,
+          "y": 0.6667
+        },
+        {
+          "x": 0.4333,
+          "y": 0.6867
+        },
+        {
+          "x": 0.44,
+          "y": 0.7133
+        },
+        {
+          "x": 0.44,
+          "y": 0.7467
+        },
+        {
+          "x": 0.4467,
+          "y": 0.7667
+        },
+        {
+          "x": 0.4467,
+          "y": 0.8
+        },
+        {
+          "x": 0.46,
+          "y": 0.82
+        },
+        {
+          "x": 0.46,
+          "y": 0.8467
+        },
+        {
+          "x": 0.4733,
+          "y": 0.8667
+        },
+        {
+          "x": 0.4733,
+          "y": 0.9
+        },
+        {
+          "x": 0.48,
+          "y": 0.92
+        },
+        {
+          "x": 0.4933,
+          "y": 0.94
+        },
+        {
+          "x": 0.52,
+          "y": 0.9467
+        },
+        {
+          "x": 0.5467,
+          "y": 0.9533
+        },
+        {
+          "x": 0.5733,
+          "y": 0.9533
+        },
+        {
+          "x": 0.6,
+          "y": 0.96
+        },
+        {
+          "x": 0.6267,
+          "y": 0.9667
+        },
+        {
+          "x": 0.6467,
+          "y": 0.9733
+        },
+        {
+          "x": 0.68,
+          "y": 0.9733
+        },
+        {
+          "x": 0.7067,
+          "y": 0.98
+        },
+        {
+          "x": 0.7133,
+          "y": 1.0
+        },
+        {
+          "x": 0.7467,
+          "y": 1.0
+        },
+        {
+          "x": 0.78,
+          "y": 1.0
+        },
+        {
+          "x": 0.8067,
+          "y": 1.0
+        },
+        {
+          "x": 0.84,
+          "y": 1.0
+        },
+        {
+          "x": 0.8733,
+          "y": 1.0
+        },
+        {
+          "x": 0.9,
+          "y": 1.0
+        },
+        {
+          "x": 0.9333,
+          "y": 1.0
+        },
+        {
+          "x": 0.9667,
+          "y": 1.0
+        },
+        {
+          "x": 1.0,
+          "y": 1.0
+        }
+      ],
+      "pr_curve": [
+        {
+          "x": 0.0,
+          "y": 1.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0067,
+          "y": 0.1111
+        },
+        {
+          "x": 0.0133,
+          "y": 0.1429
+        },
+        {
+          "x": 0.02,
+          "y": 0.1667
+        },
+        {
+          "x": 0.0267,
+          "y": 0.1739
+        },
+        {
+          "x": 0.0333,
+          "y": 0.1786
+        },
+        {
+          "x": 0.0467,
+          "y": 0.2188
+        },
+        {
+          "x": 0.06,
+          "y": 0.2432
+        },
+        {
+          "x": 0.08,
+          "y": 0.2857
+        },
+        {
+          "x": 0.1067,
+          "y": 0.3478
+        },
+        {
+          "x": 0.12,
+          "y": 0.3529
+        },
+        {
+          "x": 0.1333,
+          "y": 0.3571
+        },
+        {
+          "x": 0.1467,
+          "y": 0.3667
+        },
+        {
+          "x": 0.16,
+          "y": 0.3692
+        },
+        {
+          "x": 0.1733,
+          "y": 0.3714
+        },
+        {
+          "x": 0.2067,
+          "y": 0.4133
+        },
+        {
+          "x": 0.22,
+          "y": 0.4177
+        },
+        {
+          "x": 0.2467,
+          "y": 0.4405
+        },
+        {
+          "x": 0.2667,
+          "y": 0.4494
+        },
+        {
+          "x": 0.2933,
+          "y": 0.4731
+        },
+        {
+          "x": 0.32,
+          "y": 0.4898
+        },
+        {
+          "x": 0.34,
+          "y": 0.4951
+        },
+        {
+          "x": 0.36,
+          "y": 0.5047
+        },
+        {
+          "x": 0.38,
+          "y": 0.5089
+        },
+        {
+          "x": 0.4067,
+          "y": 0.5214
+        },
+        {
+          "x": 0.4267,
+          "y": 0.5289
+        },
+        {
+          "x": 0.4533,
+          "y": 0.5397
+        },
+        {
+          "x": 0.4733,
+          "y": 0.542
+        },
+        {
+          "x": 0.4933,
+          "y": 0.5481
+        },
+        {
+          "x": 0.52,
+          "y": 0.5571
+        },
+        {
+          "x": 0.5533,
+          "y": 0.5724
+        },
+        {
+          "x": 0.58,
+          "y": 0.58
+        },
+        {
+          "x": 0.6067,
+          "y": 0.5909
+        },
+        {
+          "x": 0.64,
+          "y": 0.6038
+        },
+        {
+          "x": 0.6667,
+          "y": 0.6098
+        },
+        {
+          "x": 0.6867,
+          "y": 0.6131
+        },
+        {
+          "x": 0.7133,
+          "y": 0.6185
+        },
+        {
+          "x": 0.7467,
+          "y": 0.6292
+        },
+        {
+          "x": 0.7667,
+          "y": 0.6319
+        },
+        {
+          "x": 0.8,
+          "y": 0.6417
+        },
+        {
+          "x": 0.82,
+          "y": 0.6406
+        },
+        {
+          "x": 0.8467,
+          "y": 0.648
+        },
+        {
+          "x": 0.8667,
+          "y": 0.6468
+        },
+        {
+          "x": 0.9,
+          "y": 0.6553
+        },
+        {
+          "x": 0.92,
+          "y": 0.6571
+        },
+        {
+          "x": 0.94,
+          "y": 0.6558
+        },
+        {
+          "x": 0.9467,
+          "y": 0.6455
+        },
+        {
+          "x": 0.9533,
+          "y": 0.6356
+        },
+        {
+          "x": 0.9533,
+          "y": 0.6245
+        },
+        {
+          "x": 0.96,
+          "y": 0.6154
+        },
+        {
+          "x": 0.9667,
+          "y": 0.6067
+        },
+        {
+          "x": 0.9733,
+          "y": 0.6008
+        },
+        {
+          "x": 0.9733,
+          "y": 0.5887
+        },
+        {
+          "x": 0.98,
+          "y": 0.581
+        },
+        {
+          "x": 1.0,
+          "y": 0.5837
+        },
+        {
+          "x": 1.0,
+          "y": 0.5725
+        },
+        {
+          "x": 1.0,
+          "y": 0.5618
+        },
+        {
+          "x": 1.0,
+          "y": 0.5535
+        },
+        {
+          "x": 1.0,
+          "y": 0.5435
+        },
+        {
+          "x": 1.0,
+          "y": 0.5338
+        },
+        {
+          "x": 1.0,
+          "y": 0.5263
+        },
+        {
+          "x": 1.0,
+          "y": 0.5172
+        },
+        {
+          "x": 1.0,
+          "y": 0.5085
+        },
+        {
+          "x": 1.0,
+          "y": 0.5
+        }
+      ],
+      "calibration_curve": [
+        {
+          "bin_start": 0.0,
+          "bin_end": 0.1,
+          "mean_confidence": 0.0433,
+          "empirical_positive_rate": 0.0,
+          "count": 38
+        },
+        {
+          "bin_start": 0.1,
+          "bin_end": 0.2,
+          "mean_confidence": 0.1399,
+          "empirical_positive_rate": 0.2174,
+          "count": 23
+        },
+        {
+          "bin_start": 0.2,
+          "bin_end": 0.3,
+          "mean_confidence": 0.2271,
+          "empirical_positive_rate": 0.1667,
+          "count": 12
+        },
+        {
+          "bin_start": 0.3,
+          "bin_end": 0.4,
+          "mean_confidence": 0.3465,
+          "empirical_positive_rate": 0.2308,
+          "count": 13
+        },
+        {
+          "bin_start": 0.4,
+          "bin_end": 0.5,
+          "mean_confidence": 0.4615,
+          "empirical_positive_rate": 0.7692,
+          "count": 13
+        },
+        {
+          "bin_start": 0.5,
+          "bin_end": 0.6,
+          "mean_confidence": 0.5469,
+          "empirical_positive_rate": 0.75,
+          "count": 16
+        },
+        {
+          "bin_start": 0.6,
+          "bin_end": 0.7,
+          "mean_confidence": 0.6554,
+          "empirical_positive_rate": 0.8519,
+          "count": 27
+        },
+        {
+          "bin_start": 0.7,
+          "bin_end": 0.8,
+          "mean_confidence": 0.7564,
+          "empirical_positive_rate": 0.8667,
+          "count": 30
+        },
+        {
+          "bin_start": 0.8,
+          "bin_end": 0.9,
+          "mean_confidence": 0.8461,
+          "empirical_positive_rate": 0.7368,
+          "count": 57
+        },
+        {
+          "bin_start": 0.9,
+          "bin_end": 1.0,
+          "mean_confidence": 0.9429,
+          "empirical_positive_rate": 0.3803,
+          "count": 71
+        }
+      ]
+    },
+    "domain_shift_interpretation": "Zero-shot cross-organ evaluation (lymph-node breast metastasis -> colorectal adenocarcinoma patches resized to 96x96). Performance drops relative to in-distribution PCam quantify histopathology domain shift across organ type, stain protocol, and resolution."
+  },
+  "experiment_9_error_analysis": {
+    "best_single_model": "ConvNeXt-Tiny",
+    "best_single_errors": {
+      "total_fp": 128,
+      "total_fn": 71,
+      "fp_mean_prob": 0.6932,
+      "fn_mean_prob": 0.3417,
+      "top_fp_indices": [
+        717,
+        122,
+        197,
+        285,
+        37,
+        559,
+        97,
+        930,
+        136,
+        976
+      ],
+      "top_fp_probs": [
+        0.9789,
+        0.9337,
+        0.9219,
+        0.912,
+        0.912,
+        0.8932,
+        0.8819,
+        0.8726,
+        0.8657,
+        0.8583
+      ],
+      "top_fn_indices": [
+        117,
+        745,
+        300,
+        586,
+        454,
+        418,
+        20,
+        937,
+        971,
+        302
+      ],
+      "top_fn_probs": [
+        0.0332,
+        0.0337,
+        0.0348,
+        0.0739,
+        0.0871,
+        0.1145,
+        0.1535,
+        0.1628,
+        0.1839,
+        0.199
+      ]
+    },
+    "ensemble_errors": {
+      "total_fp": 93,
+      "total_fn": 66,
+      "fp_mean_prob": 0.6361,
+      "fn_mean_prob": 0.3417,
+      "top_fp_indices": [
+        197,
+        717,
+        845,
+        285,
+        862,
+        559,
+        97,
+        699,
+        973,
+        430
+      ],
+      "top_fp_probs": [
+        0.9459,
+        0.8663,
+        0.8436,
+        0.839,
+        0.8179,
+        0.8169,
+        0.8094,
+        0.7924,
+        0.7857,
+        0.782
+      ],
+      "top_fn_indices": [
+        745,
+        418,
+        117,
+        788,
+        586,
+        937,
+        300,
+        276,
+        20,
+        534
+      ],
+      "top_fn_probs": [
+        0.0329,
+        0.0865,
+        0.1208,
+        0.173,
+        0.1732,
+        0.1779,
+        0.1789,
+        0.1824,
+        0.2054,
+        0.2197
+      ]
+    }
+  },
+  "experiment_10_efficiency": {
+    "hardware": "cpu",
+    "models": [
+      {
+        "model_name": "Baseline CNN",
+        "params_millions": 0.6,
+        "checkpoint_size_mb": 2.42,
+        "training_time_s": 639.36,
+        "inference_ms_per_image": 17.72,
+        "throughput_imgs_per_sec": 56.4
+      },
+      {
+        "model_name": "EfficientNet-B0",
+        "params_millions": 4.17,
+        "checkpoint_size_mb": 16.98,
+        "training_time_s": 183.85,
+        "inference_ms_per_image": 8.56,
+        "throughput_imgs_per_sec": 116.8
+      },
+      {
+        "model_name": "ResNet50",
+        "params_millions": 23.77,
+        "checkpoint_size_mb": 95.41,
+        "training_time_s": 367.92,
+        "inference_ms_per_image": 25.66,
+        "throughput_imgs_per_sec": 39.0
+      },
+      {
+        "model_name": "DenseNet121",
+        "params_millions": 7.09,
+        "checkpoint_size_mb": 28.95,
+        "training_time_s": 751.41,
+        "inference_ms_per_image": 57.9,
+        "throughput_imgs_per_sec": 17.3
+      },
+      {
+        "model_name": "EfficientNet-B3",
+        "params_millions": 10.95,
+        "checkpoint_size_mb": 44.31,
+        "training_time_s": 545.61,
+        "inference_ms_per_image": 34.28,
+        "throughput_imgs_per_sec": 29.2
+      },
+      {
+        "model_name": "ConvNeXt-Tiny",
+        "params_millions": 27.92,
+        "checkpoint_size_mb": 111.74,
+        "training_time_s": 222.64,
+        "inference_ms_per_image": 34.59,
+        "throughput_imgs_per_sec": 28.9
+      },
+      {
+        "model_name": "Vision Transformer (ViT)",
+        "params_millions": 5.55,
+        "checkpoint_size_mb": 22.25,
+        "training_time_s": 265.15,
+        "inference_ms_per_image": 64.94,
+        "throughput_imgs_per_sec": 15.4
+      }
+    ]
+  }
+}

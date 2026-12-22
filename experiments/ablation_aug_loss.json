@@ -1,0 +1,71 @@
+{
+  "backbone": "efficientnet_b0",
+  "train_samples": 1400,
+  "runs": [
+    {
+      "tag": "ablation_no_aug",
+      "setting": "no_aug_bce",
+      "aug_profile": "none",
+      "mixup_cutmix": false,
+      "loss": "bce",
+      "lr_head": 0.001,
+      "val_roc_auc": 0.8672,
+      "test_accuracy": 0.743,
+      "test_f1": 0.7197,
+      "test_roc_auc": 0.8435,
+      "test_brier": 0.1659
+    },
+    {
+      "tag": "ablation_std_aug",
+      "setting": "standard_aug_bce",
+      "aug_profile": "standard",
+      "mixup_cutmix": false,
+      "loss": "bce",
+      "lr_head": 0.0012,
+      "val_roc_auc": 0.8794,
+      "test_accuracy": 0.769,
+      "test_f1": 0.7425,
+      "test_roc_auc": 0.8706,
+      "test_brier": 0.1552
+    },
+    {
+      "tag": "ablation_mixup_cutmix",
+      "setting": "mixup_cutmix_bce",
+      "aug_profile": "standard",
+      "mixup_cutmix": true,
+      "loss": "bce",
+      "lr_head": 0.0012,
+      "val_roc_auc": 0.8621,
+      "test_accuracy": 0.777,
+      "test_f1": 0.7558,
+      "test_roc_auc": 0.8639,
+      "test_brier": 0.1563
+    },
+    {
+      "tag": "ablation_focal_loss",
+      "setting": "standard_aug_focal",
+      "aug_profile": "standard",
+      "mixup_cutmix": false,
+      "loss": "focal",
+      "lr_head": 0.001,
+      "val_roc_auc": 0.8641,
+      "test_accuracy": 0.756,
+      "test_f1": 0.7169,
+      "test_roc_auc": 0.8592,
+      "test_brier": 0.1655
+    },
+    {
+      "tag": "ablation_hpo_low_lr",
+      "setting": "standard_aug_bce_lr5e4",
+      "aug_profile": "standard",
+      "mixup_cutmix": false,
+      "loss": "bce",
+      "lr_head": 0.0005,
+      "val_roc_auc": 0.878,
+      "test_accuracy": 0.795,
+      "test_f1": 0.776,
+      "test_roc_auc": 0.8808,
+      "test_brier": 0.1461
+    }
+  ]
+}

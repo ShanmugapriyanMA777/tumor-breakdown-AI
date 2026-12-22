@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ground: #f8f4fa;
+  --surface: #ffffff;
+  --raised: #f3edf7;
+  --active: #ede2f5;
+  --border: #e5dae9;
+  --rule: #f1eaf5;
+  --control: #cfc0da;
+  --text: #1e1026;
+  --muted: #5f4d6b;
+  --accent: #6b21a8;
+  --crimson: #be123c;
+  --positive: #581c87;
+  --negative: #be123c;
+  --warning: #92400e;
+  --chart-1: #6b21a8;
+  --chart-2: #be123c;
+  --chart-3: #9333ea;
+  --pill-normal-bg: #f3e8ff;
+  --pill-normal-ink: #581c87;
+  --pill-tumor-bg: #ffe4e6;
+  --pill-tumor-ink: #9f1239;
+  --pill-warning-bg: #fffbeb;
+  --pill-warning-ink: #92400e;
+  --pill-neutral-bg: #f3edf7;
+  --pill-neutral-ink: #4c1d95;
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --radius-sheet: 16px;
+  --sheet-inset: 8px;
+  --sidebar-width: 228px;
+  --gap: 24px;
+  --pad: 24px;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+.hv-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.hv-sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sheet);
+}
+
+.hv-btn-primary {
+  background: var(--crimson);
+  color: #ffffff;
+  border-radius: var(--radius-control);
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 120ms ease;
+  white-space: nowrap;
+}
+.hv-btn-primary:hover:not(:disabled) {
+  background: #9f1239;
+}
+.hv-btn-primary:disabled {
+  background: #d8b4fe;
+  color: #581c87;
+  cursor: not-allowed;
+}
+
+.hv-btn-secondary {
+  background: #ffffff;
+  color: var(--accent);
+  border: 1px solid var(--control);
+  border-radius: var(--radius-control);
+  height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 120ms ease, border-color 120ms ease;
+  white-space: nowrap;
+}
+.hv-btn-secondary:hover:not(:disabled) {
+  background: var(--raised);
+  border-color: var(--accent);
+}
+.hv-btn-secondary:disabled {
+  color: #8b7a98;
+  cursor: not-allowed;
+}
+
+.hv-input {
+  height: 34px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius-control);
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--text);
+  background: #ffffff;
+}
+.hv-input:focus {
+  outline: 2px solid rgba(107, 33, 168, 0.22);
+  border-color: var(--accent);
+}
+
+.hv-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex: none;
+}
+
+.hv-pill-positive {
+  background: var(--pill-normal-bg);
+  color: var(--pill-normal-ink);
+  border: 1px solid #e9d5ff;
+}
+.hv-pill-negative {
+  background: var(--pill-tumor-bg);
+  color: var(--pill-tumor-ink);
+  border: 1px solid #fecdd3;
+}
+.hv-pill-warning {
+  background: #fff1f2;
+  color: #9f1239;
+  border: 1px dashed #fb7185;
+}
+.hv-pill-neutral {
+  background: var(--pill-neutral-bg);
+  color: var(--pill-neutral-ink);
+}
+
+.hv-notice {
+  background: #fdf2f8;
+  border: 1px solid #fbcfe8;
+  color: #831843;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 8px 12px;
+}
+
+.hv-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.hv-table th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.hv-table th.num,
+.hv-table td.num {
+  text-align: right;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hv-table td {
+  font-size: 13px;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+.hv-table tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 900px) {
+  .hv-sheet {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+}

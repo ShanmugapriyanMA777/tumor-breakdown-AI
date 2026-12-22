@@ -1,0 +1,139 @@
+project:
+  name: "HistoVision AI"
+  version: "1.0.0"
+  description: "Intelligent Histopathological Cancer Detection, Localization and Explainable Analysis System"
+  seed: 42
+  disclaimer: "Research and clinical decision-support prototype only. Not for autonomous medical diagnosis."
+
+paths:
+  root: "."
+  raw_pcam: "dataset/raw/pcam"
+  raw_pathmnist: "dataset/raw/pathmnist"
+  processed: "dataset/processed"
+  metadata: "dataset/metadata"
+  samples: "dataset/processed/samples"
+  checkpoints: "models/checkpoints"
+  ensemble: "models/ensemble"
+  experiments: "experiments"
+  figures: "reports/figures"
+  reports: "reports/generated"
+  uploads: "storage/uploads"
+  heatmaps: "storage/heatmaps"
+  pdf_reports: "storage/reports"
+
+dataset:
+  pcam_zenodo_record: "2546921"
+  pathmnist_zenodo_url: "https://zenodo.org/records/10519652/files/pathmnist.npz?download=1"
+  image_size: 96
+  vit_image_size: 224
+  num_classes: 2
+  class_names: ["Normal", "Tumor"]
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  # Subset sizes for laptop CPU reproducibility (override to full for GPU runs)
+  cpu_subset:
+    train_size: 3200
+    val_size: 800
+    test_size: 1600
+    external_size: 800
+    # Strict WSI-disjoint split inside official valid when train_x.h5 is not downloaded locally
+    fallback_val_fraction: 0.25
+
+training:
+  device: "auto"  # auto | cuda | cpu
+  deterministic: true
+  mixed_precision: true  # enabled automatically only on CUDA
+  optimizer: "adamw"
+  weight_decay: 1.0e-4
+  scheduler: "cosine"
+  grad_clip_norm: 1.0
+  early_stopping_patience: 4
+  loss: "bce"  # bce | focal
+  focal_gamma: 2.0
+  focal_alpha: 0.5
+  differential_lr_ratio: 0.1
+  progressive_unfreeze: true
+  batch_size: 32
+  num_workers: 0  # Windows-safe default; increase on Linux/CUDA
+  epochs_baseline: 12
+  epochs_transfer: 6
+  epochs_finetune: 4
+  lr_baseline: 1.0e-3
+  lr_transfer: 3.0e-4
+  lr_head: 1.0e-3
+  mixup_alpha: 0.2
+  cutmix_alpha: 0.5
+  aug_prob: 0.5
+
+models:
+  architectures:
+    - id: "baseline_cnn"
+      name: "Baseline CNN"
+      backbone: "custom_4block_cnn"
+      pretrained: false
+      input_size: 96
+    - id: "resnet50"
+      name: "ResNet50"
+      backbone: "resnet50"
+      pretrained: true
+      input_size: 96
+    - id: "efficientnet_b0"
+      name: "EfficientNet-B0"
+      backbone: "efficientnet_b0"
+      pretrained: true
+      input_size: 96
+    - id: "efficientnet_b3"
+      name: "EfficientNet-B3"
+      backbone: "efficientnet_b3"
+      pretrained: true
+      input_size: 96
+    - id: "densenet121"
+      name: "DenseNet121"
+      backbone: "densenet121"
+      pretrained: true
+      input_size: 96
+    - id: "convnext_tiny"
+      name: "ConvNeXt-Tiny"
+      backbone: "convnext_tiny"
+      pretrained: true
+      input_size: 96
+    - id: "vit_tiny"
+      name: "Vision Transformer (ViT)"
+      backbone: "vit_tiny_patch16_224"
+      pretrained: true
+      input_size: 224
+
+uncertainty:
+  mc_dropout_passes: 8
+  tta_passes: 5
+  uncertain_prob_low: 0.35
+  uncertain_prob_high: 0.65
+  uncertain_std_threshold: 0.08
+  entropy_threshold: 0.55
+
+quality:
+  min_dimension: 32
+  blur_laplacian_threshold: 45.0
+  dark_mean_threshold: 35.0
+  bright_mean_threshold: 235.0
+  low_contrast_std_threshold: 14.0
+  white_fraction_threshold: 0.85
+
+risk_scoring:
+  # Experimental research score ONLY — NOT a clinical grading or staging system
+  prob_weight: 0.55
+  uncertainty_weight: 0.20
+  consistency_weight: 0.15
+  quality_weight: 0.10
+  disclaimer: "Experimental research risk index. Not a validated clinical cancer grading or staging system."
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  max_upload_mb: 20
+  max_batch_size: 50
+  allowed_origins:
+    - "http://localhost:5173"
+    - "http://127.0.0.1:5173"
+    - "http://localhost:3000"
+    - "http://localhost:8080"

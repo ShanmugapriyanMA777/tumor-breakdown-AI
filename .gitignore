@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Environment / secrets
+.env
+
+# Large raw datasets & local database
+dataset/raw/
+dataset/processed/*.h5
+storage/histovision.db
+storage/uploads/
+storage/heatmaps/
+storage/reports/
+
+# Frontend build
+frontend/node_modules/
+frontend/dist/
+
+# Large model checkpoints (exceed GitHub 100 MB limit; regenerate via src/training/run_pipeline.py)
+models/checkpoints/*.pt
+
+# Tooling cache
+.taste-skill/

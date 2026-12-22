@@ -1,0 +1,45 @@
+{
+  "acquired_at_utc": "2026-12-20T16:02:32.260020+00:00",
+  "primary_dataset": {
+    "name": "PatchCamelyon (PCam)",
+    "repository": "https://github.com/basveeling/pcam",
+    "zenodo_record": "https://zenodo.org/records/2546921",
+    "image_mirror": "https://huggingface.co/datasets/1aurent/PatchCamelyon (100% row-aligned with Zenodo 2546921)",
+    "license": "CC0 / Public Domain",
+    "splits": {
+      "train": {
+        "count": 2400,
+        "positive_tumor": 1200,
+        "negative_normal": 1200,
+        "unique_wsis": 216,
+        "zenodo_label_mismatches": 0
+      },
+      "val": {
+        "count": 600,
+        "positive_tumor": 301,
+        "negative_normal": 299,
+        "unique_wsis": 54,
+        "zenodo_label_mismatches": 0
+      },
+      "test": {
+        "count": 1000,
+        "positive_tumor": 500,
+        "negative_normal": 500,
+        "unique_wsis": 129,
+        "zenodo_label_mismatches": 0
+      }
+    },
+    "leakage_check": {
+      "train_val_wsi_overlap": 0,
+      "train_test_wsi_overlap": 0,
+      "val_test_wsi_overlap": 0
+    }
+  },
+  "external_dataset": {
+    "name": "PathMNIST (MedMNIST v2 / NCT-CRC-HE-100K, colorectal adenocarcinoma)",
+    "source_hf": "https://huggingface.co/datasets/danjacobellis/pathmnist_224",
+    "license": "CC BY 4.0",
+    "file": null
+  },
+  "camelyon16_note": "Original multi-hundred-GB CAMELYON16 WSI TIFFs require Grand Challenge / GigaDB access."
+}
